@@ -9,7 +9,7 @@
   <meta property="og:title" content="ROONEY — GODFATHER LLC" />
   <meta property="og:description" content="Computer Science Student | Competitive Gamer | Strategist | Godfather" />
   <meta property="og:image" content="Rooney.jpg" />
-  <meta property="og:url" content="https://godfatherllc.me" />
+  <meta property="og:url" content="https://elpadrino7.github.io/godfather/" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Tailwind CSS -->
@@ -55,6 +55,15 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
+    /* Hide scrollbar for horizontal pill strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
@@ -76,9 +85,17 @@
 
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2 pointer-events-none">
-    <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+    <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
     <span id="toastMsg">Copied to clipboard!</span>
   </div>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button id="backToTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to Top"
+          class="fixed bottom-6 left-6 z-40 p-2.5 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 hover:border-emerald-600 hover:text-emerald-600 dark:hover:text-emerald-400 shadow-lg transition-all duration-300 opacity-0 translate-y-6 pointer-events-none cursor-pointer">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
 
   <!-- FIXED HEADER -->
   <header class="fixed top-0 left-0 w-full z-40 clean-nav px-4 py-2.5">
@@ -108,8 +125,7 @@
       <div class="flex flex-col items-center justify-center gap-4">
         <div class="relative group shrink-0">
           <img 
-            src="
-            Rooney.jpg" 
+            src="Rooney.jpg" 
             alt="Rooney"
             class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover object-[center_top] ring-2 ring-emerald-700/40 shadow-md"
             onerror="this.src='https://placehold.co/200x200/1e293b/ffffff?text=Rooney'"
@@ -136,6 +152,16 @@
       <p class="text-zinc-700 dark:text-zinc-300 leading-relaxed text-sm sm:text-base font-normal max-w-xl mx-auto">
         Student | Tech Enthusiast | Strategist | Godfather | Husband | Competitive Gamer | Leader | And a man with nothing to prove.
       </p>
+
+      <!-- QUICK SECTION JUMP BAR -->
+      <nav aria-label="Quick section jump" class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pt-1 pb-1">
+        <a href="#life-journey" class="shrink-0 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 text-[11px] font-bold text-zinc-700 dark:text-zinc-300 hover:border-emerald-600 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">History</a>
+        <a href="#education" class="shrink-0 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 text-[11px] font-bold text-zinc-700 dark:text-zinc-300 hover:border-emerald-600 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">Academics</a>
+        <a href="#gaming" class="shrink-0 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 text-[11px] font-bold text-zinc-700 dark:text-zinc-300 hover:border-emerald-600 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">Gaming</a>
+        <a href="#projects" class="shrink-0 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 text-[11px] font-bold text-zinc-700 dark:text-zinc-300 hover:border-emerald-600 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">Projects</a>
+        <a href="#philosophy" class="shrink-0 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 text-[11px] font-bold text-zinc-700 dark:text-zinc-300 hover:border-emerald-600 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">Philosophy</a>
+        <a href="#connect" class="shrink-0 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 text-[11px] font-bold text-zinc-700 dark:text-zinc-300 hover:border-emerald-600 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">Connect</a>
+      </nav>
     </section>
 
     <!-- LIFE JOURNEY -->
@@ -354,24 +380,26 @@
       </h2>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-emerald-700/60 transition-all duration-300 space-y-2 bg-zinc-50/50 dark:bg-zinc-900/30">
+        <div onclick="openProjectModal('web')" class="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-emerald-700/60 hover:shadow-[0_0_20px_rgba(16,185,129,0.1)] transition-all duration-300 cursor-pointer space-y-2 bg-zinc-50/50 dark:bg-zinc-900/30 group">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold tracking-wide uppercase text-zinc-900 dark:text-zinc-100">Minimal Web Layouts</h3>
+            <h3 class="text-xs font-bold tracking-wide uppercase text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Minimal Web Layouts</h3>
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
           </div>
           <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Building lightweight, high-performance web templates that load instantaneously and offer clean typography-driven user experiences.
           </p>
+          <span class="inline-block text-[11px] font-bold text-emerald-700 dark:text-emerald-400 pt-1">View details &rarr;</span>
         </div>
 
-        <div class="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-emerald-700/60 transition-all duration-300 space-y-2 bg-zinc-50/50 dark:bg-zinc-900/30">
+        <div onclick="openProjectModal('edits')" class="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-emerald-700/60 hover:shadow-[0_0_20px_rgba(16,185,129,0.1)] transition-all duration-300 cursor-pointer space-y-2 bg-zinc-50/50 dark:bg-zinc-900/30 group">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold tracking-wide uppercase text-zinc-900 dark:text-zinc-100">Esports Clip Edits</h3>
+            <h3 class="text-xs font-bold tracking-wide uppercase text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Esports Clip Edits</h3>
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
           </div>
           <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Editing high-octane eFootball match highlights and PUBG Mobile clutches with smooth transitions and synchronized audio beat matches.
           </p>
+          <span class="inline-block text-[11px] font-bold text-emerald-700 dark:text-emerald-400 pt-1">View details &rarr;</span>
         </div>
       </div>
     </section>
@@ -518,6 +546,29 @@
         </a>
 
       </div>
+
+      <!-- TALK TO ME & SHARE LINK ACTION BAR -->
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <button onclick="openTalkModal()" type="button"
+                class="inline-flex items-center gap-3 px-6 py-2.5 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 hover:border-emerald-600 hover:shadow-[0_0_20px_rgba(16,185,129,0.15)] transition-all duration-200 cursor-pointer group">
+          <svg class="w-4 h-4 text-zinc-800 dark:text-zinc-200 group-hover:text-emerald-500 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+          <span class="h-4 w-px bg-zinc-300 dark:bg-zinc-700"></span>
+          <span class="text-xs sm:text-sm font-bold tracking-wide">Talk to me</span>
+          <svg class="w-4 h-4 text-zinc-500 group-hover:translate-x-0.5 group-hover:text-emerald-500 transition-all" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+
+        <button onclick="sharePortfolioLink()" type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200 hover:border-emerald-600 transition-all duration-200 cursor-pointer text-xs sm:text-sm font-bold">
+          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+          </svg>
+          <span>Share Link</span>
+        </button>
+      </div>
     </section>
 
     <!-- FOOTER -->
@@ -526,6 +577,87 @@
     </footer>
 
   </main>
+
+  <!-- TALK TO ME / OPINION POPUP MODAL -->
+  <div id="talkModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 max-w-md w-full p-6 rounded-2xl space-y-4 relative shadow-2xl">
+      <div class="flex justify-between items-center pb-3 border-b border-zinc-200 dark:border-zinc-800">
+        <div>
+          <h3 class="text-sm font-extrabold tracking-wide uppercase text-zinc-900 dark:text-zinc-100">Talk To Me</h3>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Drop an opinion, idea, or direct note — I get notified instantly.</p>
+        </div>
+        <button onclick="closeTalkModal()" aria-label="Close modal" class="text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 p-1.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all text-lg leading-none">
+          &times;
+        </button>
+      </div>
+
+      <form id="opinionForm" onsubmit="submitOpinion(event)" class="space-y-3 text-left">
+        <div>
+          <label for="senderName" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1">Your Name (Optional)</label>
+          <input id="senderName" name="name" type="text" placeholder="Anonymous or your name"
+                 class="w-full px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-emerald-600 transition-colors" />
+        </div>
+
+        <div>
+          <label for="opinionTopic" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1">Vibe / Topic</label>
+          <select id="opinionTopic" name="topic"
+                  class="w-full px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-emerald-600 transition-colors">
+            <option value="Opinion / Feedback">Opinion / Feedback</option>
+            <option value="Web / Tech Collab">Web / Tech Collab</option>
+            <option value="Gaming / Esports">Gaming / Esports</option>
+            <option value="Random Thought">Random Thought</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="opinionMessage" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1">Your Message / Opinion</label>
+          <textarea id="opinionMessage" name="message" rows="4" required placeholder="Speak your mind..."
+                    class="w-full px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-emerald-600 transition-colors resize-none"></textarea>
+        </div>
+
+        <div class="pt-1 flex flex-col sm:flex-row gap-2">
+          <button id="sendOpinionBtn" type="submit"
+                  class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold tracking-wide transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-sm">
+            <span>Send Notification</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+          </button>
+
+          <button type="button" onclick="sendViaWhatsApp()"
+                  class="py-2.5 px-3.5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-emerald-600 text-zinc-700 dark:text-zinc-300 text-xs font-bold transition-all cursor-pointer">
+            WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div id="projectModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 max-w-md w-full p-6 rounded-2xl space-y-4 relative shadow-2xl text-left">
+      <div class="flex justify-between items-center pb-3 border-b border-zinc-200 dark:border-zinc-800">
+        <div>
+          <span id="projectTag" class="text-[10px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400"></span>
+          <h3 id="projectModalTitle" class="text-sm font-extrabold text-zinc-900 dark:text-zinc-100"></h3>
+        </div>
+        <button onclick="closeProjectModal()" aria-label="Close project modal" class="text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 p-1.5 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all text-lg leading-none">
+          &times;
+        </button>
+      </div>
+
+      <p id="projectModalDesc" class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed"></p>
+
+      <div id="projectStack" class="flex flex-wrap gap-1.5"></div>
+
+      <div class="pt-2 flex justify-end gap-2">
+        <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer">
+          Close
+        </button>
+        <button type="button" onclick="inquireAboutProject()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors cursor-pointer">
+          Inquire via Talk to me
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- GAME PROOF / IMAGE ZOOM MODAL -->
   <div id="gameModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4">
@@ -566,11 +698,28 @@
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollPercent = (scrollTop / docHeight) * 100;
       document.getElementById('scroll-progress').style.width = scrollPercent + '%';
+
+      const backBtn = document.getElementById('backToTopBtn');
+      if (backBtn) {
+        if (scrollTop > 400) {
+          backBtn.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+        } else {
+          backBtn.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
+        }
+      }
     });
 
     // Developer Keyboard Shortcuts (T for theme, C for connect, H for top)
     window.addEventListener('keydown', (e) => {
-      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        if (e.key === 'Escape') {
+          closeTalkModal();
+          closeProjectModal();
+          closeGameModal();
+          closeZoom();
+        }
+        return;
+      }
       const key = e.key.toLowerCase();
       if (key === 't') {
         document.documentElement.classList.toggle('dark');
@@ -579,6 +728,11 @@
         document.getElementById('connect')?.scrollIntoView({ behavior: 'smooth' });
       } else if (key === 'h') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (e.key === 'Escape') {
+        closeTalkModal();
+        closeProjectModal();
+        closeGameModal();
+        closeZoom();
       }
     });
 
@@ -601,6 +755,158 @@
       }, 2500);
     }
 
+    async function copyQuickText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        triggerToast(label + ' copied!');
+      } catch (err) {
+        triggerToast('Could not copy automatically.');
+      }
+    }
+
+    // Talk To Me Modal Controls & Notification Delivery
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xljbwjrq';
+
+    function openTalkModal() {
+      const modal = document.getElementById('talkModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('opinionMessage')?.focus(), 50);
+    }
+
+    function closeTalkModal() {
+      const modal = document.getElementById('talkModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function submitOpinion(e) {
+      e.preventDefault();
+      const btn = document.getElementById('sendOpinionBtn');
+      const name = document.getElementById('senderName').value.trim() || 'Anonymous';
+      const topic = document.getElementById('opinionTopic').value;
+      const message = document.getElementById('opinionMessage').value.trim();
+
+      if (!message) return;
+
+      const originalHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>Sending...</span>';
+
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ name, topic, message })
+        });
+
+        if (res.ok) {
+          document.getElementById('opinionForm').reset();
+          closeTalkModal();
+          triggerToast('Message sent! Rooney has been notified.');
+        } else {
+          triggerToast('Could not send right now. Try WhatsApp.');
+        }
+      } catch (err) {
+        triggerToast('Network error. Try WhatsApp.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+      }
+    }
+
+    function sendViaWhatsApp() {
+      const name = document.getElementById('senderName').value.trim() || 'Anonymous';
+      const topic = document.getElementById('opinionTopic').value;
+      const message = document.getElementById('opinionMessage').value.trim();
+
+      const text = encodeURIComponent(
+        `Hey Rooney, *${name}* sent a message via GODFATHER LLC:\n` +
+        `*Topic:* ${topic}\n` +
+        `*Opinion/Note:* ${message || '(No message typed yet)'}`
+      );
+      window.open(`https://wa.me/+254797959452?text=${text}`, '_blank', 'noopener');
+      triggerToast('Opening WhatsApp...');
+    }
+
+    // Project Details Modal & Share Link
+    const PROJECTS_DATA = {
+      web: {
+        tag: 'Web & UI',
+        title: 'Minimal Web Layouts',
+        desc: 'Structured, responsive layouts focused on crisp hierarchy, fast load times, and clean visual spacing across desktop and mobile screens.',
+        stack: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Responsive UI'],
+        topic: 'Web / Tech Collab',
+        prefill: 'Hi Rooney, I saw your Minimal Web Layouts work and wanted to connect about...'
+      },
+      edits: {
+        tag: 'Gaming & Media',
+        title: 'Esports Clip Edits',
+        desc: 'Highlight reels and tactical breakdowns crafted around key eFootball™ match moments and PUBG Mobile clutches with tight pacing and audio sync.',
+        stack: ['Highlight Cuts', 'Beat Sync', 'Competitive Gaming'],
+        topic: 'Gaming / Esports',
+        prefill: 'Hi Rooney, checking out your Esports Clip Edits — let’s talk about...'
+      }
+    };
+
+    let activeProjectKey = null;
+
+    function openProjectModal(key) {
+      const proj = PROJECTS_DATA[key];
+      if (!proj) return;
+      activeProjectKey = key;
+
+      document.getElementById('projectTag').textContent = proj.tag;
+      document.getElementById('projectModalTitle').textContent = proj.title;
+      document.getElementById('projectModalDesc').textContent = proj.desc;
+      document.getElementById('projectStack').innerHTML = proj.stack
+        .map(item => `<span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[10px] font-bold text-zinc-700 dark:text-zinc-300">${item}</span>`)
+        .join('');
+
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function inquireAboutProject() {
+      const proj = PROJECTS_DATA[activeProjectKey];
+      closeProjectModal();
+      openTalkModal();
+      if (proj) {
+        const topicSelect = document.getElementById('opinionTopic');
+        const msgBox = document.getElementById('opinionMessage');
+        if (topicSelect) topicSelect.value = proj.topic;
+        if (msgBox && !msgBox.value.trim()) msgBox.value = proj.prefill;
+      }
+    }
+
+    async function sharePortfolioLink() {
+      const shareUrl = 'https://elpadrino7.github.io/godfather/';
+      const shareData = {
+        title: 'Rooney — GODFATHER LLC',
+        text: 'Check out Rooney (GODFATHER LLC).',
+        url: shareUrl
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          triggerToast('Shared!');
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+
+      copyQuickText(shareUrl, 'Portfolio link');
+    }
+
     function openGameModal(gameType) {
       const modal = document.getElementById('gameModal');
       const modalTitle = document.getElementById('modalTitle');
@@ -609,6 +915,16 @@
       if (gameType === 'efootball') {
         modalTitle.textContent = 'eFootball™ Mobile — Division 1 & Team Setup';
         modalImages.innerHTML = `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Playstyle & Formation</p>
+              <p class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">Long Ball Counter • 4-3-1-2</p>
+            </div>
+            <button type="button" onclick="copyQuickText('Long Ball Counter | 4-3-1-2 | Rating 3250', 'Squad setup')"
+                    class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold transition-colors cursor-pointer">
+              Copy Setup
+            </button>
+          </div>
           <div class="space-y-2">
             <p class="text-xs text-zinc-500 font-bold">1. Starting XI & Team Rating (Tap to Zoom)</p>
             <img src="efootball 1.jpg" onclick="zoomImage(this.src)" alt="eFootball Squad" class="w-full rounded-xl object-cover ring-1 ring-emerald-600/30 cursor-zoom-in hover:opacity-95 transition-opacity" onerror="this.src='https://placehold.co/600x350/1e293b/ffffff?text=efootball+1.jpg+Not+Found'" />
@@ -621,6 +937,16 @@
       } else if (gameType === 'pubg') {
         modalTitle.textContent = 'PUBG MOBILE — Conqueror Rank & Loadout';
         modalImages.innerHTML = `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Competitive Profile</p>
+              <p class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">Conqueror • Assaulter & Sniper</p>
+            </div>
+            <button type="button" onclick="copyQuickText('GODFATHER LLC | PUBG Mobile Conqueror (Assaulter & Sniper)', 'PUBG tag')"
+                    class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold transition-colors cursor-pointer">
+              Copy Tag
+            </button>
+          </div>
           <div class="space-y-2">
             <p class="text-xs text-zinc-500 font-bold">1. Conqueror Badge & Statistics (Tap to Zoom)</p>
             <img src="pubg 1.jpg" onclick="zoomImage(this.src)" alt="PUBG Conqueror Badge" class="w-full rounded-xl object-cover ring-1 ring-amber-600/30 cursor-zoom-in hover:opacity-95 transition-opacity" onerror="this.src='https://placehold.co/600x350/1e293b/ffffff?text=pubg+1.jpg+Not+Found'" />
@@ -736,8 +1062,12 @@
     }
 
     window.addEventListener('click', (e) => {
-      const modal = document.getElementById('gameModal');
-      if (e.target === modal) closeGameModal();
+      const talkModal = document.getElementById('talkModal');
+      const projectModal = document.getElementById('projectModal');
+      const gameModal = document.getElementById('gameModal');
+      if (e.target === talkModal) closeTalkModal();
+      if (e.target === projectModal) closeProjectModal();
+      if (e.target === gameModal) closeGameModal();
     });
 
     const kartelQuotes = [
