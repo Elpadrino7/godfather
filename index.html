@@ -90,6 +90,23 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
+    /* Signature Draw Reveal Animation */
+    @keyframes drawSignature {
+      from { clip-path: inset(0 100% 0 0); }
+      to   { clip-path: inset(0 0 0 0); }
+    }
+
+    .signature-animate {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .signature-animate.is-visible {
+      opacity: 1;
+      animation: drawSignature 2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
@@ -121,10 +138,11 @@
     <span class="material-symbols-outlined icon-sm">arrow_upward</span>
   </button>
 
-  <!-- FIXED HEADER -->
-  <header class="fixed top-0 left-0 w-full z-40 clean-nav px-4 py-2.5">
-    <div class="max-w-2xl mx-auto flex justify-between items-center">
-      <div class="flex items-center gap-2.5">
+  <!-- FIXED HEADER WITH CENTRALLY PLACED SIGNATURE -->
+  <header class="fixed top-0 left-0 w-full z-40 clean-nav px-4 py-1.5">
+    <div class="max-w-2xl mx-auto grid grid-cols-3 items-center gap-2">
+      <!-- Left: Logo + Brand Name -->
+      <div class="flex items-center gap-2 min-w-0 justify-self-start">
         <div class="w-9 h-9 rounded-full overflow-hidden bg-black ring-1 ring-zinc-200 dark:ring-zinc-800 shadow-sm shrink-0">
           <img 
             src="logo.jpg" 
@@ -133,18 +151,33 @@
             onerror="this.src='https://placehold.co/100x100/1e293b/ffffff?text=G'"
           />
         </div>
-        <div class="flex flex-col">
-          <span class="font-extrabold text-xs tracking-wider uppercase text-zinc-900 dark:text-zinc-100">GODFATHER LLC</span>
-        </div>
+        <span class="font-extrabold text-[11px] sm:text-xs tracking-wider uppercase text-zinc-900 dark:text-zinc-100 truncate">GODFATHER LLC</span>
       </div>
-      <button id="themeToggle" aria-label="Toggle Theme" title="Toggle Theme" class="p-2 rounded-full text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all duration-200 flex items-center justify-center cursor-pointer">
-        <span id="themeIcon" class="material-symbols-outlined icon-sm">dark_mode</span>
-      </button>
+
+      <!-- Center: Signature (Scaled up to match ROONEY hero size) -->
+      <div class="flex items-center justify-center justify-self-center px-1">
+        <img 
+          id="mySignature"
+          src="signature.png" 
+          alt="Rooney's Signature" 
+          onclick="replaySignature()"
+          title="Signature"
+          class="h-16 sm:h-20 w-auto max-w-[180px] sm:max-w-[230px] object-contain select-none cursor-pointer dark:invert mix-blend-multiply dark:mix-blend-screen signature-animate"
+          onerror="this.style.display='none'"
+        />
+      </div>
+
+      <!-- Right: Dark / Light Mode Toggle -->
+      <div class="flex items-center justify-end justify-self-end">
+        <button id="themeToggle" aria-label="Toggle Theme" title="Toggle Theme" class="p-2 rounded-full text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all duration-200 flex items-center justify-center cursor-pointer shrink-0">
+          <span id="themeIcon" class="material-symbols-outlined icon-sm">dark_mode</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- MAIN PORTFOLIO CONTAINER -->
-  <main class="max-w-2xl mx-auto px-4 pt-28 pb-20 space-y-16">
+  <main class="max-w-2xl mx-auto px-4 pt-36 sm:pt-40 pb-20 space-y-16">
 
     <!-- HERO -->
     <section id="hero" class="space-y-6 text-center">
@@ -741,6 +774,21 @@
   <!-- JAVASCRIPT LOGIC -->
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Header Signature Animation & Tap-to-Replay
+    const sigEl = document.getElementById('mySignature');
+    function playSignatureAnim() {
+      if (!sigEl) return;
+      sigEl.classList.remove('is-visible');
+      void sigEl.offsetWidth;
+      sigEl.classList.add('is-visible');
+    }
+    function replaySignature() {
+      playSignatureAnim();
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(playSignatureAnim, 200);
+    });
 
     const themeToggleBtn = document.getElementById('themeToggle');
     const themeIcon = document.getElementById('themeIcon');
